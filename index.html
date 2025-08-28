@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Decentralized Digital Ballot Platform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: white;
+            color: #333;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            width: 100vw;
+            height: 100vh;
+            scroll-snap-type: y mandatory;
+            overflow-y: scroll;
+        }
+        
+        section {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            scroll-snap-align: start;
+            padding: 40px;
+            position: relative;
+        }
+        
+        .page-content {
+            max-width: 1200px;
+            width: 100%;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 20px;
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            color: #0067b8; /* Microsoft Azure blue */
+            text-align: center;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #0067b8;
+            padding-bottom: 15px;
+            width: 100%;
+        }
+        
+        h2 {
+            font-size: 1.8rem;
+            color: #0067b8;
+            margin-bottom: 15px;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            padding: 25px;
+            width: 100%;
+            max-width: 500px;
+            min-height: 300px;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .card-content {
+            flex-grow: 1;
+        }
+        
+        .card-icon {
+            font-size: 2.5rem;
+            color: #0067b8;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        ul {
+            list-style-type: none;
+            padding-left: 20px;
+        }
+        
+        li {
+            margin-bottom: 12px;
+            position: relative;
+            padding-left: 30px;
+        }
+        
+        li:before {
+            content: "•";
+            color: #0067b8;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+            font-size: 1.5rem;
+        }
+        
+        .tech-arch {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            width: 100%;
+            margin-top: 20px;
+        }
+        
+        .arch-layer {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .arch-icon {
+            font-size: 2rem;
+            color: #0067b8;
+            margin-bottom: 15px;
+        }
+        
+        .azure-logo {
+            width: 180px;
+            margin: 20px auto;
+            display: block;
+        }
+        
+        .pagination {
+            position: fixed;
+            right: 30px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            z-index: 100;
+        }
+        
+        .page-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #ccc;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+        
+        .page-dot.active {
+            background: #0067b8;
+            transform: scale(1.3);
+        }
+        
+        .image-placeholder {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #0067b8 0%, #2a9df4 100%);
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 1.2rem;
+            margin-top: 20px;
+        }
+        
+        .logo {
+            position: absolute;
+            top: 30px;
+            left: 40px;
+            font-weight: bold;
+            font-size: 1.5rem;
+            color: #0067b8;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <section id="page1">
+            <div class="logo">SecureVote</div>
+            <h1>Decentralized Digital Ballot Platform</h1>
+            <div class="page-content">
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <div class="card-content">
+                        <h2>Accessible Platform</h2>
+                        <p>Citizens can use a website or mobile app to submit their choices securely from anywhere, at any time.</p>
+                    </div>
+                    <div class="image-placeholder">
+                        <i class="fas fa-vote-yea" style="font-size: 3rem;"></i>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-link"></i>
+                    </div>
+                    <div class="card-content">
+                        <h2>Blockchain Integration</h2>
+                        <p>Each choice is recorded on a decentralized blockchain ledger, making it permanent and tamper-proof.</p>
+                    </div>
+                    <div class="image-placeholder">
+                        <i class="fas fa-blockchain" style="font-size: 3rem;"></i>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="page2">
+            <h1>Decentralized Digital Ballot Platform</h1>
+            <div class="page-content">
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <div class="card-content">
+                        <h2>Security & Transparency</h2>
+                        <ul>
+                            <li>Eliminates duplication and tampering by design</li>
+                            <li>All records are verifiable, ensuring complete fairness</li>
+                            <li>Reduces manipulation risks significantly</li>
+                            <li>Real-time verification of results and participation data</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <div class="card-content">
+                        <h2>Real-Time Verification</h2>
+                        <p>Results and participation data can be validated instantly without delays, providing immediate transparency.</p>
+                        <div class="image-placeholder">
+                            <i class="fas fa-chart-line" style="font-size: 3rem;"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="page3">
+            <h1>Decentralized Digital Ballot Platform</h1>
+            <h2>Technical Architecture</h2>
+            <div class="tech-arch">
+                <div class="arch-layer">
+                    <div class="arch-icon">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <h3>User Layer (Frontend)</h3>
+                    <p>Website (React.js)</p>
+                    <p>Mobile App (Flutter)</p>
+                </div>
+                
+                <div class="arch-layer">
+                    <div class="arch-icon">
+                        <i class="fas fa-server"></i>
+                    </div>
+                    <h3>Application Layer (Backend)</h3>
+                    <p>Node.js / Express.js APIs</p>
+                    <p>Handles requests, validation, and blockchain connection</p>
+                </div>
+                
+                <div class="arch-layer">
+                    <div class="arch-icon">
+                        <i class="fas fa-cube"></i>
+                    </div>
+                    <h3>Blockchain Layer</h3>
+                    <p>Azure Blockchain Service / Quorum</p>
+                    <p>Smart Contracts for immutable recording</p>
+                </div>
+                
+                <div class="arch-layer">
+                    <div class="arch-icon">
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <h3>Database & Storage</h3>
+                    <p>MongoDB / PostgreSQL for metadata</p>
+                    <p>IPFS for decentralized file storage</p>
+                </div>
+                
+                <div class="arch-layer">
+                    <div class="arch-icon">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <h3>Security & Identity</h3>
+                    <p>JWT / OAuth 2.0 authentication</p>
+                    <p>End-to-end encryption for data security</p>
+                </div>
+            </div>
+        </section>
+        
+        <section id="page4">
+            <h1>Decentralized Digital Ballot Platform</h1>
+            <h2>Use Case of Microsoft Azure</h2>
+            <div class="page-content">
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3>Deployment & Hosting</h3>
+                        <p>The backend is deployed on <strong>Azure App Service</strong> for reliable performance.</p>
+                        <p>Containers managed with <strong>Azure Kubernetes Service (AKS)</strong> ensure scalability when user load increases.</p>
+                    </div>
+                    <div class="image-placeholder">
+                        <i class="fas fa-cloud" style="font-size: 3rem;"></i>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-link"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3>Blockchain Support</h3>
+                        <p><strong>Azure Blockchain Service / Quorum</strong> is used to run and manage blockchain nodes.</p>
+                        <p>Provides a secure, decentralized, and tamper-proof ledger to record citizen choices.</p>
+                        <p>Reduces the complexity of setting up and maintaining blockchain infrastructure.</p>
+                    </div>
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/f/f9/Microsoft_Azure.png" alt="Microsoft Azure" class="azure-logo">
+                </div>
+            </div>
+        </section>
+        
+        <section id="page5">
+            <h1>Decentralized Digital Ballot Platform</h1>
+            <div class="page-content">
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-vote-yea"></i>
+                    </div>
+                    <div class="card-content">
+                        <h2>Proposed Solution</h2>
+                        <p>A secure, transparent, and accessible voting platform that leverages blockchain technology to ensure election integrity.</p>
+                        <ul>
+                            <li>Enhanced security and transparency</li>
+                            <li>Reduced costs compared to traditional voting</li>
+                            <li>Increased accessibility for all citizens</li>
+                            <li>Instant results with verifiable accuracy</li>
+                            <li>Scalable infrastructure using Microsoft Azure</li>
+                        </ul>
+                    </div>
+                    <div class="image-placeholder">
+                        <i class="fas fa-check-circle" style="font-size: 3rem;"></i>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <div class="card-content">
+                        <h2>Benefits</h2>
+                        <p>This platform revolutionizes the voting process by making it more secure, transparent, and accessible while maintaining the highest standards of integrity.</p>
+                        <div class="image-placeholder">
+                            <i class="fas fa-users" style="font-size: 3rem;"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <div class="pagination">
+            <div class="page-dot active" data-page="1"></div>
+            <div class="page-dot" data-page="2"></div>
+            <div class="page-dot" data-page="3"></div>
+            <div class="page-dot" data-page="4"></div>
+            <div class="page-dot" data-page="5"></div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const container = document.querySelector('.container');
+            const dots = document.querySelectorAll('.page-dot');
+            const sections = document.querySelectorAll('section');
+            
+            // Update active dot on scroll
+            container.addEventListener('scroll', function() {
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    if (container.scrollTop >= sectionTop - 100) {
+                        current = section.getAttribute('id');
+                    }
+                });
+                
+                dots.forEach(dot => {
+                    dot.classList.remove('active');
+                    if (dot.getAttribute('data-page') === current.replace('page', '')) {
+                        dot.classList.add('active');
+                    }
+                });
+            });
+            
+            // Click on dot to scroll to section
+            dots.forEach(dot => {
+                dot.addEventListener('click', function() {
+                    const pageNum = this.getAttribute('data-page');
+                    const section = document.getElementById(`page${pageNum}`);
+                    container.scrollTo({
+                        top: section.offsetTop,
+                        behavior: 'smooth'
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>
